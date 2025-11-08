@@ -7,6 +7,7 @@ import 'product_detail_page.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import 'cart_page.dart';
+import 'auth_page.dart';
 
 class ProductListPage extends StatefulWidget {
   const ProductListPage({super.key});
@@ -37,49 +38,63 @@ class _ProductListPageState extends State<ProductListPage> {
       appBar: AppBar(
         title: const Text('FakeStore - Products'),
         actions: [
-          Builder(
-            builder: (context) {
-              final count = context.watch<CartProvider>().totalItems;
-              return Stack(
-                alignment: Alignment.center,
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const CartPage()),
-                      );
-                    },
-                    icon: const Icon(Icons.shopping_cart_outlined),
-                  ),
-                  if (count > 0)
-                    Positioned(
-                      right: 6,
-                      top: 8,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 20,
-                          minHeight: 20,
-                        ),
-                        child: Center(
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 🛒 Cart with badge
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const CartPage()),
+                        );
+                      },
+                      icon: const Icon(Icons.shopping_cart_outlined),
+                    ),
+                    if (context.watch<CartProvider>().totalItems > 0)
+                      Positioned(
+                        right: 6,
+                        top: 6,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
                           child: Text(
-                            '$count',
+                            '${context.watch<CartProvider>().totalItems}',
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 12,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
                             ),
+                            textAlign: TextAlign.center,
                           ),
                         ),
                       ),
-                    ),
-                ],
-              );
-            },
+                  ],
+                ),
+
+                const SizedBox(width: 10),
+
+                // 🔑 Login
+                IconButton(
+                  icon: const Icon(Icons.login),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AuthPage()),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),
